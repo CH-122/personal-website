@@ -33,7 +33,7 @@ export default function PricingPage() {
       <header className="mb-12 text-center">
         <h1 className="font-serif text-4xl font-medium">价格</h1>
         <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-          价格表放在独立页面，结构清晰，便于你根据实际套餐随时修改。
+          透明、简单的套餐价格，按项目计费。
         </p>
       </header>
 

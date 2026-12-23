@@ -27,8 +27,7 @@ export default function PortfolioPage() {
       <header className="mb-12">
         <h1 className="font-serif text-4xl font-medium">作品</h1>
         <p className="mt-4 max-w-2xl text-muted-foreground">
-          这里展示了一些近期拍摄的项目。每一张照片都应由你替换为自己的作品，
-          详见仓库根目录的 PHOTO_REPLACEMENTS.md。
+          这里展示了一些近期拍摄的项目。
         </p>
       </header>
 
@@ -53,8 +52,9 @@ export default function PortfolioPage() {
         {filtered.map((photo) => (
           <div
             key={photo.id}
+            tabIndex={0}
             className={cn(
-              "group relative mb-6 overflow-hidden rounded-lg bg-muted",
+              "group relative mb-6 overflow-hidden rounded-lg bg-muted focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
               photo.aspect === "portrait" ? "aspect-[3/4]" : "aspect-[4/3]"
             )}
           >
@@ -65,7 +65,7 @@ export default function PortfolioPage() {
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               className="object-cover transition-transform duration-700 group-hover:scale-105"
             />
-            <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/60 via-black/20 to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/60 via-black/20 to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100" role="none">
               <p className="text-xs uppercase tracking-wider text-white/80">{photo.category}</p>
               <h3 className="font-serif text-xl text-white">{photo.title}</h3>
             </div>

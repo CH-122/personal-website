@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SITE_BRAND } from "@/lib/site";
 
 const featured = [
   { id: "hero-1", title: "晨光", category: "风景", src: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" },
@@ -18,7 +19,7 @@ export default function HomePage() {
           用镜头记录光与情绪之间的缝隙。
         </h1>
         <p className="max-w-2xl text-lg text-muted-foreground">
-          我是 Lumière，一名独立摄影师。专注于人像、旅行与日常记录，
+          我是 {SITE_BRAND}，一名独立摄影师。专注于人像、旅行与日常记录，
           相信每一张照片都应该有自己的呼吸节奏。
         </p>
         <div className="flex flex-wrap gap-4 pt-4">
@@ -50,7 +51,7 @@ export default function HomePage() {
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/60 to-transparent p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/60 to-transparent p-6 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100" role="none">
                   <p className="text-xs uppercase tracking-wider text-white/80">{photo.category}</p>
                   <h3 className="font-serif text-2xl text-white">{photo.title}</h3>
                 </div>

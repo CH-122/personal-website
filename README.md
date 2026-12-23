@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 摄影师作品集网站
 
-## Getting Started
+基于 Next.js 16 + Tailwind CSS 4 + shadcn/ui 搭建的静态摄影作品集网站。
 
-First, run the development server:
+## 技术栈
+
+- [Next.js](https://nextjs.org) 16（App Router、静态导出）
+- [React](https://react.dev) 19
+- [Tailwind CSS](https://tailwindcss.com) 4
+- [shadcn/ui](https://ui.shadcn.com) 组件（Sheet、Button、Card）
+- 字体：Inter（正文）+ Cormorant Garamond（标题，衬线）
+
+## 目录
+
+- `app/`：页面路由与元数据
+- `components/`：站点头部、页脚与 UI 组件
+- `lib/site.ts`：站点级常量（品牌名、邮箱、域名）
+- `PHOTO_REPLACEMENTS.md`：上线前替换清单
+
+## 本地开发
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+打开 [http://localhost:3000](http://localhost:3000) 查看网站。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 构建
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm run build
+```
 
-## Learn More
+输出目录为 `dist`，可直接部署到支持 clean URL 的静态托管平台。
 
-To learn more about Next.js, take a look at the following resources:
+## 上线前检查
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. 阅读 `PHOTO_REPLACEMENTS.md`，替换占位照片、邮箱、品牌名和域名
+2. 确认 `next.config.ts` 中的 `trailingSlash` 设置与托管平台匹配
+3. 将真实照片放入 `public/images/` 并更新组件引用
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 部署
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+支持任何静态托管服务。若托管平台不会自动将 `/portfolio` 映射到 `portfolio.html`，请保持 `next.config.ts` 中 `trailingSlash: true`（生成 `portfolio/index.html`）。

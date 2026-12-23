@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SITE_EMAIL } from "@/lib/site";
 
 export const metadata = {
   title: "联系",
@@ -16,9 +17,9 @@ export default function ContactPage() {
 
       <div className="mt-10">
         <Button size="lg" asChild>
-          <Link href="mailto:hello@lumiere.photo" className="inline-flex items-center gap-2">
+          <Link href={`mailto:${SITE_EMAIL}`} className="inline-flex items-center gap-2">
             <Mail className="h-5 w-5" />
-            hello@lumiere.photo
+            {SITE_EMAIL}
           </Link>
         </Button>
       </div>
