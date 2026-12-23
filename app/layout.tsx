@@ -3,6 +3,7 @@ import { Inter, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { SITE_BRAND, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -19,14 +20,15 @@ const cormorant = Cormorant_Garamond({
 
 export const metadata: Metadata = {
   title: {
-    default: "Lumière Photography",
-    template: "%s | Lumière Photography",
+    default: SITE_NAME,
+    template: `%s | ${SITE_BRAND}`,
   },
-  description: "Photography portfolio focused on portraits, landscapes and quiet moments.",
+  description: SITE_DESCRIPTION,
   openGraph: {
-    title: "Lumière Photography",
-    description: "Photography portfolio focused on portraits, landscapes and quiet moments.",
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
     type: "website",
+    url: SITE_URL,
   },
 };
 
